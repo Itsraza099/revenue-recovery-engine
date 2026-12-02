@@ -40,3 +40,17 @@ def test_unhandled_event_type_is_ignored() -> None:
     client = TestClient(create_app(store, SECRET))
     assert _post(client, {"id": "evt_9", "type": "charge.refunded"}) == (200, "ignored")
     assert store.events == {}
+
+
+def test_signed_garbage_is_rejected() -> None:
+    client = TestClient(create_app(InMemoryEventStore(), SECRET))
+    body = b'["not", "an", "event"]'
+    headers = {"Stripe-Signature": sign(body, SECRET, int(time.time()))}
+    assert client.post("/webhooks/stripe", content=body, headers=headers).status_code == 400
+
+
+def test_app_refuses_to_start_without_a_secret() -> None:
+    import pytest
+
+    with pytest.raises(ValueError):
+        create_app(InMemoryEventStore(), "")

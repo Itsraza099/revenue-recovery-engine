@@ -1,6 +1,6 @@
 # 0001. Webhook receiver in code, workflow in n8n
 
-- Status: Proposed
+- Status: Accepted, amended by [0002](0002-worker-in-python-n8n-for-delivery.md)
 - Date: 2026-11-25
 
 ## Context

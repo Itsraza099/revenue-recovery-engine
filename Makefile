@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test check
+.PHONY: install lint format typecheck test check db initdb serve worker simulate
 
 install:
 	uv sync
@@ -19,6 +19,18 @@ test:
 
 check: lint typecheck test
 
-.PHONY: serve
+# Local stack: Postgres standing in for Supabase, the receiver, the worker.
+db:
+	docker compose up -d postgres
+
+initdb:
+	uv run --env-file .env python scripts/init_local_db.py --reset
+
 serve:
-	uv run uvicorn recovery.app:_default_app --factory --reload
+	uv run --env-file .env uvicorn recovery.app:_default_app --factory --port 8000
+
+worker:
+	uv run --env-file .env python -m recovery.worker
+
+simulate:
+	uv run --env-file .env python scripts/simulate.py

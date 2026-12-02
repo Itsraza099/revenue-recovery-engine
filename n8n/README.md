@@ -1,12 +1,11 @@
 # n8n workflows
 
-Exported workflow JSON goes in `workflows/`. Planned flow:
+Exported workflow JSON goes in `workflows/`. Processing (drafting, retries, dead letters)
+lives in the Python worker; see [decision 0002](../docs/decisions/0002-worker-in-python-n8n-for-delivery.md).
+n8n handles delivery and alerting:
 
-1. Poll `webhook_events` where `processed_at is null` (or trigger from a Postgres notification).
-2. For `invoice.payment_failed`: call Claude with the `RecoveryDraft` JSON schema, validate the reply.
-3. Insert a `recovery_cases` row with status `pending_review`.
-4. On error: retry with exponential backoff (1 min, 5 min, 25 min), then write to
-   `dead_letter_events`.
-5. When a case becomes `approved`: send the email and mark it `sent`.
+1. **Send approved emails.** When a case becomes `approved`, fill `{{update_link}}` with the
+   invoice's Stripe-hosted payment page, send the reviewer's final wording, mark it `sent`.
+2. **Alert on dead letters.** When a row lands in `dead_letter_events`, notify a person.
 
 Never put API keys in exported JSON; use n8n credentials.

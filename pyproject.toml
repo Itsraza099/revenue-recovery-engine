@@ -5,7 +5,9 @@ description = "Recover failed SaaS payments: verified Stripe webhooks, LLM-draft
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "anthropic>=1.0",
     "fastapi>=0.115",
+    "psycopg[binary]>=3.2",
     "pydantic>=2.8",
     "uvicorn>=0.30",
 ]
