@@ -14,7 +14,7 @@ validated JSON, and a person approves it before it goes out.
 | **Problem** | Failed card payments silently churn customers; generic dunning emails get ignored. |
 | **Solution** | React to each failure in real time with a tailored email, keeping a person in control of what's sent. |
 | **Shows** | Event-driven architecture, webhook security, idempotency, retries with backoff, dead-letter queues, structured LLM output, human-in-the-loop, row-level security |
-| **Stack** | Python · FastAPI · Postgres / Supabase (Auth, RLS, Realtime) · Claude API · Stripe · n8n |
+| **Stack** | Python · FastAPI · Postgres / Supabase (Auth, RLS, Realtime) · Claude API · Next.js · Stripe · n8n |
 
 ## Architecture
 
@@ -113,7 +113,8 @@ Database tests run against real Postgres in CI, with the Supabase roles (`anon`,
 - [x] Database schema with RLS, column privileges and realtime, tested in CI
 - [x] Simulator and end-to-end rehearsal in CI
 - [ ] Real Claude drafts and real Stripe test-mode events (needs API keys)
-- [ ] Approval dashboard (Next.js + Supabase Auth and Realtime)
+- [x] Approval dashboard: Next.js, Supabase Auth and Realtime ([web/](web/))
+- [ ] Live on Supabase + Vercel ([deploy guide](docs/deploy.md))
 - [ ] n8n: send approved emails, alert on dead letters
 - [ ] Demo recording
 
